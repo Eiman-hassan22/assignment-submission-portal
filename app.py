@@ -156,8 +156,6 @@ def validate_submission(data):
     ):
         return "Please enter a valid HTTP or HTTPS submission URL."
 
-    # TEMPORARY DEFECT FOR JENKINS PIPELINE TESTING
-    return "Temporary testing defect."
 
     return None
 
