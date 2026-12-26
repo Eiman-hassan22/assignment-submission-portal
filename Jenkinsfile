@@ -51,8 +51,15 @@ pipeline {
     }
 
     post {
-        always {
-            archiveArtifacts artifacts: 'test-results/*.xml', allowEmptyArchive: true
-        }
+    always {
+        junit(
+            testResults: 'test-results/*.xml',
+            allowEmptyResults: true
+        )
+
+        archiveArtifacts(
+            artifacts: 'test-results/*.xml',
+            allowEmptyArchive: true
+        )
     }
 }
