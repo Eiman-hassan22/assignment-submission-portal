@@ -1,0 +1,5 @@
+[
+  "tests/test_app.py::test_complete_details_and_valid_url_are_saved",
+  "tests/test_app.py::test_invalid_submission_url_is_rejected_and_not_saved",
+  "tests/test_app.py::test_missing_registration_number_is_rejected"
+]
