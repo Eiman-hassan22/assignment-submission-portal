@@ -1,3 +1,4 @@
+
 services:
   controller:
     image: jenkins/jenkins:lts-jdk21
@@ -8,6 +9,7 @@ services:
       - "50000:50000"
     volumes:
       - 016-jenkins-home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
     networks:
       - 016-jenkins-network
     mem_limit: 2g
@@ -24,7 +26,7 @@ services:
     environment:
       JENKINS_URL: http://controller:8080/
       JENKINS_AGENT_NAME: 016-linux
-      JENKINS_SECRET: 75d22857f90ac686fb6cdac17313f2a9cd16f71441333b2ddf7137ee0d976b13
+      JENKINS_SECRET: "PASTE_YOUR_EXISTING_SECRET_HERE"
       JENKINS_AGENT_WORKDIR: /home/jenkins/agent
     extra_hosts:
       - "host.docker.internal:host-gateway"
