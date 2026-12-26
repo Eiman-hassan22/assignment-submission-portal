@@ -3,7 +3,6 @@ pipeline {
     agent any
 
     stages {
-
         stage('Checkout') {
             steps {
                 checkout scm
@@ -21,7 +20,7 @@ pipeline {
         stage('Build') {
             steps {
                 sh 'mkdir -p test-results'
-                sh 'docker compose build portal test'
+                sh 'docker compose -p assignment-submission-portal -f compose.yaml build portal test'
                 sh 'docker tag assignment-portal:compose assignment-portal:build-${BUILD_NUMBER}'
             }
         }
@@ -40,20 +39,20 @@ pipeline {
 
         stage('Test with Docker Compose') {
             steps {
-                sh 'docker compose run --rm test'
+                sh 'docker compose -p assignment-submission-portal -f compose.yaml run --rm test'
             }
         }
 
         stage('Deploy') {
             steps {
-                sh 'docker compose up -d --no-deps portal'
+                sh 'docker compose -p assignment-submission-portal -f compose.yaml up -d --no-deps portal'
             }
         }
     }
 
     post {
         always {
-            junit allowEmptyResults: true, testResults: 'test-results/*.xml'
+            archiveArtifacts artifacts: 'test-results/*.xml', allowEmptyArchive: true
         }
     }
 }
